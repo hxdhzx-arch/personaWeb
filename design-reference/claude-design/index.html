@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mika Chen · personaWeb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0A0A0A;
+  --bg-pure:#000000;
+  --card:#161616;
+  --card-2:#1E1E1E;
+  --card-3:#242424;
+  --line:rgba(255,255,255,.09);
+  --txt:#F4F4F4;
+  --txt-dim:#8C8C8C;
+  --blue:#2E8BFF;
+  --yellow:#E8FF00;
+  --pink:#FF4DBE;
+  --green:#3DF57A;
+  --ink:#0B0B0B;
+  --r-xl:34px;
+  --r-lg:28px;
+  --r-md:20px;
+  --r-sm:14px;
+  --fd:'Archivo Black', sans-serif;
+  --fu:'Space Grotesk', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  background:#040404;
+  font-family:var(--fu);
+  color:var(--txt);
+  overflow:hidden;
+  background-image:radial-gradient(circle at 50% 18%, #161616 0%, #060606 55%, #020202 100%);
+}
+#root{height:100%}
+
+/* ---------- Stage + device scaling ---------- */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.device-scaler{transform-origin:center center;will-change:transform}
+.device{
+  width:414px;height:868px;padding:13px;
+  background:linear-gradient(150deg,#222 0%,#0d0d0d 60%);
+  border-radius:60px;
+  box-shadow:0 0 0 2px #2c2c2c, 0 40px 90px -20px rgba(0,0,0,.9), 0 0 120px -30px rgba(46,139,255,.25);
+  position:relative;
+}
+.phone{
+  width:388px;height:842px;
+  background:var(--bg);
+  border-radius:48px;
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+}
+.notch{
+  position:absolute;top:13px;left:50%;transform:translateX(-50%);
+  width:118px;height:30px;background:#000;border-radius:18px;z-index:60;
+}
+.statusbar{
+  position:absolute;top:0;left:0;right:0;height:50px;z-index:55;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 30px 0;font-size:14px;font-weight:600;color:var(--txt);pointer-events:none;
+}
+.statusbar .sb-r{display:flex;gap:6px;align-items:center}
+
+/* ---------- Screen + scroll ---------- */
+.screen{
+  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+  padding:62px 18px 118px;
+  scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.cover{padding:0}
+
+/* page transition */
+@keyframes pageIn{from{transform:translateY(18px) scale(.99)}to{transform:none}}
+.page-anim{animation:pageIn .4s cubic-bezier(.22,.9,.3,1) both}
+@media (prefers-reduced-motion: reduce){.page-anim{animation:none}}
+
+/* ---------- Tab bar ---------- */
+.tabbar{
+  position:absolute;left:14px;right:14px;bottom:14px;height:64px;z-index:50;
+  background:rgba(16,16,16,.82);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);
+  border-radius:30px;
+  display:flex;align-items:center;justify-content:space-around;
+  padding:0 8px;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.8);
+}
+.tab{
+  display:flex;align-items:center;gap:7px;
+  height:44px;padding:0 12px;border-radius:22px;
+  color:var(--txt-dim);cursor:pointer;
+  transition:all .28s cubic-bezier(.3,.9,.3,1);
+  border:none;background:none;font-family:var(--fu);
+}
+.tab svg{width:22px;height:22px;display:block}
+.tab .lbl{font-size:14px;font-weight:600;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:all .28s cubic-bezier(.3,.9,.3,1)}
+.tab.active{background:#fff;color:#0a0a0a;padding:0 16px}
+.tab.active .lbl{max-width:90px;opacity:1}
+.tab:active{transform:scale(.92)}
+
+/* ---------- Reusable ---------- */
+.card{background:var(--card);border-radius:var(--r-lg);position:relative;overflow:hidden}
+.neon-blue{background:var(--blue);color:var(--ink)}
+.neon-yellow{background:var(--yellow);color:var(--ink)}
+.neon-pink{background:var(--pink);color:var(--ink)}
+.neon-green{background:var(--green);color:var(--ink)}
+.tap{cursor:pointer;transition:transform .14s ease}
+.tap:active{transform:scale(.96)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--txt-dim)}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;font-weight:600;font-size:13px;line-height:1}
+.h-disp{font-family:var(--fd);line-height:.92;letter-spacing:-.02em}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.live{animation:pulse 1.8s ease-in-out infinite}
+
+.chip{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;
+  font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--txt);
+  background:var(--card);cursor:pointer;transition:all .2s ease;white-space:nowrap;
+}
+.chip.on{background:#fff;color:#0a0a0a;border-color:#fff}
+
+.row{display:flex;gap:11px}
+.col{display:flex;flex-direction:column;gap:11px}
+
+/* sparkle spin */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes twk{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+
+/* equalizer bars */
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+.eq span{width:3px;background:currentColor;border-radius:2px;animation:eq .9s ease-in-out infinite}
+
+/* marquee */
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* overlay */
+.overlay{position:absolute;inset:0;z-index:70;background:rgba(4,4,4,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:flex-end}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet{width:100%;background:var(--bg);border-radius:30px 30px 48px 48px;border-top:1px solid var(--line);max-height:88%;overflow-y:auto;scrollbar-width:none;transition:transform .4s cubic-bezier(.22,.9,.3,1)}
+.sheet::-webkit-scrollbar{display:none}
+
+image-slot{display:block;--is-bg:#1b1b1b}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="image-slot.js"></script>
+
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" data-presets="react">
+// app shell, nav, tab bar, scaling
+const TABS=[
+  {id:"home", label:"Home", icon:Ic.home},
+  {id:"works", label:"Works", icon:Ic.works},
+  {id:"profile", label:"You", icon:Ic.user},
+  {id:"connect", label:"Connect", icon:Ic.link},
+];
+
+function StatusBar(){
+  return (
+    <div className="statusbar">
+      <span>23:14</span>
+      <span className="sb-r">
+        <svg width="18" height="13" viewBox="0 0 18 13" fill="none"><rect x="0" y="8" width="3" height="5" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="8" rx="1" fill="#fff"/><rect x="10" y="2.5" width="3" height="10.5" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="13" rx="1" fill="#fff" opacity=".4"/></svg>
+        <svg width="22" height="13" viewBox="0 0 22 13" fill="none"><rect x="1" y="1" width="18" height="11" rx="3" stroke="#fff" strokeOpacity=".5" strokeWidth="1.2"/><rect x="2.5" y="2.5" width="13" height="8" rx="1.6" fill="#fff"/><rect x="20" y="4.5" width="1.6" height="4" rx="1" fill="#fff" opacity=".5"/></svg>
+      </span>
+    </div>
+  );
+}
+
+function TabBar({page,setPage}){
+  return (
+    <nav className="tabbar">
+      {TABS.map(t=>{
+        const A=t.icon, on=page===t.id;
+        return (
+          <button key={t.id} className={"tab"+(on?" active":"")} onClick={()=>setPage(t.id)}>
+            <A/><span className="lbl">{t.label}</span>
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
+function App(){
+  const [page,setPage]=React.useState(()=> localStorage.getItem("mika.page") || "cover");
+  React.useEffect(()=>{ localStorage.setItem("mika.page", page); },[page]);
+
+  const screenRef = React.useRef(null);
+  React.useEffect(()=>{ if(screenRef.current) screenRef.current.scrollTop=0; },[page]);
+
+  const showChrome = page!=="cover";
+  let Body;
+  if(page==="cover") Body=<Cover onEnter={()=>setPage("home")}/>;
+  else if(page==="home") Body=<Home setPage={setPage}/>;
+  else if(page==="works") Body=<Works/>;
+  else if(page==="profile") Body=<Profile setPage={setPage}/>;
+  else Body=<Connect setPage={setPage}/>;
+
+  return (
+    <div className="stage">
+      <div className="device-scaler" id="scaler">
+        <div className="device">
+          <div className="phone">
+            <div className="notch"></div>
+            {showChrome && <StatusBar/>}
+            <div className="screen-host" key={page} ref={screenRef} style={{position:"absolute", inset:0}}>
+              {Body}
+            </div>
+            {showChrome && <TabBar page={page} setPage={setPage}/>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function fitDevice(){
+  const s=document.getElementById("scaler");
+  if(!s) return;
+  const dev=s.firstElementChild;
+  const w=dev.offsetWidth, h=dev.offsetHeight;
+  const scale=Math.min((window.innerWidth-24)/w, (window.innerHeight-24)/h);
+  s.style.transform=`scale(${Math.min(scale,1.12)})`;
+}
+window.addEventListener("resize", fitDevice);
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+setTimeout(fitDevice, 60);
+setTimeout(fitDevice, 300);
+</script>
+</body>
+</html>

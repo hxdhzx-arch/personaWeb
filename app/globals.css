@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ============================================================
+   personaWeb · Cyber Dashboard design tokens
+   Ported verbatim from design-reference/claude-design :root
+   ============================================================ */
+@theme {
+  /* neon + surface palette */
+  --color-bg: #0a0a0a;
+  --color-bg-pure: #000000;
+  --color-card: #161616;
+  --color-card-2: #1e1e1e;
+  --color-card-3: #242424;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-ink: #0b0b0b;
+  --color-txt: #f4f4f4;
+  --color-txt-dim: #8c8c8c;
+  --color-neon-blue: #2e8bff;
+  --color-neon-yellow: #e8ff00;
+  --color-neon-pink: #ff4dbe;
+  --color-neon-green: #3df57a;
+
+  /* semantic text + selection tokens (themeable) */
+  --color-text-soft: #cfcfcf;
+  --color-sel-bg: #ffffff;
+  --color-sel-ink: #0a0a0a;
+
+  /* card radii */
+  --radius-card-xl: 34px;
+  --radius-card-lg: 28px;
+  --radius-card-md: 20px;
+  --radius-card-sm: 14px;
+  --radius-wc: 22px;
+
+  /* keyframes used across the dashboard */
+  --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
+  --animate-eq: eq 0.9s ease-in-out infinite;
+  --animate-page-in: page-in 0.4s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  @keyframes twk { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1); } }
+  @keyframes eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+  @keyframes page-in { from { transform: translateY(16px) scale(0.99); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes modal-pop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+}
+
+/* font stacks: next/font vars + system Chinese fallback for the bilingual desktop */
+@theme inline {
+  --font-display: var(--font-archivo), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-body: var(--font-grotesk), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+/* ============================================================
+   base
+   ============================================================ */
+/* ============================================================
+   themes — the "cyber" defaults above live in :root via @theme;
+   "warm" (journal) overrides the same token names so every component
+   and Tailwind utility flips with no code changes.
+   ============================================================ */
+:root {
+  --page-base: #040404;
+  --page-gradient: radial-gradient(circle at 50% 14%, #161616 0%, #060606 58%, #020202 100%);
+}
+
+:root[data-theme="warm"] {
+  --color-bg: #ece8e2;
+  --color-bg-pure: #f4f1eb;
+  --color-card: #ffffff;
+  --color-card-2: #f2efe9;
+  --color-card-3: #e8e3db;
+  --color-line: rgba(40, 34, 28, 0.1);
+  --color-ink: #2a2620;
+  --color-txt: #23201b;
+  --color-txt-dim: #8e887c;
+  --color-text-soft: #5e594f;
+  --color-sel-bg: #2a2620;
+  --color-sel-ink: #f5f2ec;
+  --color-neon-blue: #6e8fa6;
+  --color-neon-yellow: #f4b931;
+  --color-neon-pink: #c2705b;
+  --color-neon-green: #8da63f;
+  --page-base: #e9e5df;
+  --page-gradient: radial-gradient(circle at 50% 14%, #f3f0ea 0%, #e8e4dd 60%, #ded8d0 100%);
+}
+
+html, body {
+  height: 100%;
+}
+body {
+  overflow-x: clip;
+  background: var(--page-base);
+  background-image: var(--page-gradient);
+  background-attachment: fixed;
+  color: var(--color-txt);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* hide scrollbars on opt-in scroll containers */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* press feedback (matches prototype .tap) */
+.tap {
+  transition: transform 0.14s ease;
+}
+.tap:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-"] {
+    animation: none !important;
+  }
+}

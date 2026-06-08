@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mika Chen · personaWeb · Desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0A0A0A; --card:#161616; --card-2:#1E1E1E; --card-3:#242424;
+  --line:rgba(255,255,255,.09); --txt:#F4F4F4; --txt-dim:#8C8C8C;
+  --blue:#2E8BFF; --yellow:#E8FF00; --pink:#FF4DBE; --green:#3DF57A; --ink:#0B0B0B;
+  --fd:'Archivo Black','Noto Sans SC',sans-serif;
+  --fu:'Space Grotesk','Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#040404;font-family:var(--fu);color:var(--txt);overflow:hidden;
+  background-image:radial-gradient(circle at 50% 12%, #161616 0%, #060606 60%, #020202 100%);}
+#root{height:100%}
+.h-disp{font-family:var(--fd);line-height:.92;letter-spacing:-.01em}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--txt-dim)}
+.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;font-weight:600;line-height:1}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.col{display:flex;flex-direction:column}
+.tap{transition:transform .14s ease}
+.tap:active{transform:scale(.97)}
+.neon-blue{background:var(--blue);color:var(--ink)}
+.neon-yellow{background:var(--yellow);color:var(--ink)}
+.neon-pink{background:var(--pink);color:var(--ink)}
+.neon-green{background:var(--green);color:var(--ink)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.live{animation:pulse 1.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes twk{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px}
+.eq span{width:3px;background:currentColor;border-radius:2px;animation:eq .9s ease-in-out infinite}
+@keyframes pageIn{from{transform:translateY(14px)}to{transform:none}}
+.page-anim{animation:pageIn .38s cubic-bezier(.22,.9,.3,1) both}
+@media (prefers-reduced-motion: reduce){.page-anim{animation:none}}
+
+/* ---- stage + scaling ---- */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.device-scaler{transform-origin:center center;will-change:transform}
+.web{width:1440px;height:900px;background:var(--bg);border-radius:18px;overflow:hidden;position:relative;
+  border:1px solid #232323;box-shadow:0 50px 120px -30px rgba(0,0,0,.9), 0 0 160px -50px rgba(46,139,255,.22)}
+
+/* browser chrome */
+.bbar{height:48px;background:#0F0F0F;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 18px}
+.lights{display:flex;gap:8px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block}
+.urlpill{flex:1;max-width:420px;margin:0 auto;height:30px;border-radius:9px;background:#1a1a1a;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;color:#cfcfcf;font-size:12.5px;font-weight:600}
+.urlpill .lock{color:var(--green)}
+.bbar .bspark{color:var(--blue);font-size:15px;width:60px;text-align:right}
+
+.wbody{height:852px;position:relative}
+.wapp{display:flex;gap:18px;padding:22px;height:100%}
+
+/* left rail */
+.lrail{width:296px;display:flex;flex-direction:column;gap:16px;height:100%}
+.logo{background:none;border:none;color:#fff;font-family:var(--fd);font-size:15px;display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 4px}
+.wc{background:var(--card);border-radius:22px;position:relative;overflow:hidden}
+.idcard{padding:18px;display:flex;flex-direction:column;gap:14px}
+.statuspill{align-self:flex-start;padding:6px 12px;background:rgba(61,245,122,.12);color:var(--green);font-size:12.5px;white-space:nowrap}
+.taglist{display:flex;flex-wrap:wrap;gap:7px}
+.rtag{padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:#cfcfcf;font-size:12px;font-weight:600;white-space:nowrap}
+.navcard{padding:13px 11px;display:flex;flex-direction:column;gap:3px}
+.navlink{display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border-radius:14px;border:none;background:none;color:var(--txt-dim);font-family:var(--fu);font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;width:100%;text-align:left}
+.navlink span{white-space:nowrap}
+.navlink:hover{background:var(--card-2);color:#fff}
+.navlink.on{background:#fff;color:#0a0a0a}
+.navdot{margin-left:auto;font-size:8px}
+.loccard{padding:16px;margin-top:auto}
+
+/* center */
+.center{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;flex:0 0 auto;gap:16px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.segbtn{border:none;background:none;color:var(--txt-dim);font-family:var(--fu);font-weight:700;font-size:13px;padding:9px 17px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.segbtn.on{background:#fff;color:#0a0a0a}
+.sharebtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#fff;font-family:var(--fu);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.sharebtn:hover{background:var(--card-2)}
+.centerbody{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.centerbody::-webkit-scrollbar{display:none}
+
+/* dashboard grid */
+.dashgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr 1fr 1fr;gap:16px;height:100%;min-height:580px}
+.vibestrip{display:flex;align-items:center;gap:14px;padding:15px 18px}
+.miniclock{padding:15px 18px}
+
+/* works */
+.workswrap{height:100%;display:flex;flex-direction:column}
+.chip{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line);color:var(--txt);background:var(--card);cursor:pointer;transition:all .2s}
+.chip.on{background:#fff;color:#0a0a0a;border-color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start;align-items:start;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:6px}
+.gallery::-webkit-scrollbar{display:none}
+.workcard{display:flex;flex-direction:column;border:1px solid var(--line)}
+.workcard.wide{grid-column:span 2}
+
+/* right rail */
+.rrail{width:330px;display:flex;flex-direction:column;gap:16px;height:100%}
+.commcard{padding:20px;overflow:hidden}
+.commbtn{margin-top:16px;height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--ink);color:var(--green);font-family:var(--fu);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;position:relative;z-index:2}
+.linkrow{display:flex;align-items:center;gap:12px;padding:11px;border-radius:16px;background:var(--card-2);text-decoration:none;transition:all .2s}
+.linkrow:hover{background:var(--card-3)}
+.linkico{width:40px;height:40px;border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:0 0 auto}
+.linklabel{display:block;font-family:var(--fd);font-size:14px;color:#fff;line-height:1}
+.linkhandle{display:block;font-size:11.5px;color:var(--txt-dim);margin-top:4px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feeddot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:0 0 auto}
+
+/* persona / connect wrappers */
+.personawrap, .connectwrap{padding-bottom:8px}
+
+/* modal */
+.modal-bg{position:absolute;inset:0;z-index:80;background:rgba(4,4,4,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:44px}
+.modal{width:560px;max-width:100%;max-height:100%;background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow-y:auto;scrollbar-width:none;animation:modalPop .3s cubic-bezier(.22,.9,.3,1) both}
+@keyframes modalPop{from{transform:scale(.95)}to{transform:scale(1)}}
+.modal::-webkit-scrollbar{display:none}
+.modalx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(10,10,10,.55);backdrop-filter:blur(8px);color:#fff;font-size:22px;cursor:pointer;line-height:1}
+
+/* cover */
+.dcover{position:absolute;inset:0;background:#000;overflow:hidden}
+.dcover-top{position:absolute;top:26px;left:36px;right:36px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.dcover-star{position:absolute;top:40%;left:57%;transform:translate(-50%,-50%);z-index:1}
+.dcover-bottom{position:absolute;left:64px;bottom:64px;z-index:3}
+
+image-slot{display:block;--is-bg:#1b1b1b}
+/* neon must beat .wc (defined later in cascade) */
+.wc.neon-blue{background:var(--blue)}
+.wc.neon-yellow{background:var(--yellow)}
+.wc.neon-pink{background:var(--pink)}
+.wc.neon-green{background:var(--green)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="image-slot.js"></script>
+<script type="text/babel" src="desktop.jsx"></script>
+<script type="text/babel" data-presets="react">
+const {useState, useEffect} = React;
+
+function WebApp(){
+  const [lang,setLang]=useState(()=> localStorage.getItem("mika.lang") || "en");
+  const [page,setPage]=useState(()=> localStorage.getItem("mika.dpage") || "cover");
+  useEffect(()=>{ localStorage.setItem("mika.lang", lang); },[lang]);
+  useEffect(()=>{ localStorage.setItem("mika.dpage", page); },[page]);
+
+  let body=null;
+  if(page==="dashboard") body=<DashCenter lang={lang} setPage={setPage}/>;
+  else if(page==="works") body=<WorksCenter lang={lang}/>;
+  else if(page==="persona") body=<PersonaCenter lang={lang} setPage={setPage}/>;
+  else if(page==="connect") body=<ConnectCenter lang={lang}/>;
+
+  return (
+    <div className="stage">
+      <div className="device-scaler" id="scaler">
+        <div className="web">
+          <div className="bbar">
+            <div className="lights"><i style={{background:"#FF5F57"}}></i><i style={{background:"#FEBC2E"}}></i><i style={{background:"#28C840"}}></i></div>
+            <div className="urlpill"><span className="lock">✦</span> mika.exe{page!=="cover" && page!=="dashboard" ? "/"+page : ""}</div>
+            <div className="bspark">✦</div>
+          </div>
+          <div className="wbody">
+            {page==="cover"
+              ? <DCover lang={lang} setLang={setLang} onEnter={()=>setPage("dashboard")}/>
+              : <div className="wapp">
+                  <LeftRail lang={lang} page={page} setPage={setPage} onLogo={()=>setPage("cover")}/>
+                  <div className="center">
+                    <TopBar page={page} lang={lang} setLang={setLang}/>
+                    <div className="centerbody page-anim" key={page+lang}>{body}</div>
+                  </div>
+                  <RightRail lang={lang}/>
+                </div>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function fitWeb(){
+  const s=document.getElementById("scaler");
+  if(!s) return;
+  const el=s.firstElementChild;
+  const scale=Math.min((window.innerWidth-24)/el.offsetWidth, (window.innerHeight-24)/el.offsetHeight, 1.05);
+  s.style.transform=`scale(${scale})`;
+}
+window.addEventListener("resize", fitWeb);
+ReactDOM.createRoot(document.getElementById("root")).render(<WebApp/>);
+setTimeout(fitWeb,60); setTimeout(fitWeb,320);
+</script>
+</body>
+</html>
